@@ -8,6 +8,7 @@ import State from "./Hooks/State";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Service from "./Serive";
 import Gallery from "./Gallery";
+import TodoList from "./Hooks/TodoList";
 function App() {
     let name = "React Tutorial";
     let duration = "5 Months";
@@ -28,6 +29,7 @@ function App() {
                     <Route path="/usestate" element={<State></State>} ></Route>
                     <Route path="/service" element={<Service />} ></Route>
                     <Route path="/gallery" element={<Gallery />} ></Route>
+                    <Route path="/todo-list" element={<TodoList />} ></Route>
 
                 </Routes>
             </BrowserRouter>

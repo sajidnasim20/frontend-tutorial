@@ -38,6 +38,9 @@ navigate("/about");
           <a className="nav-link" href="javascript:void(0)" onClick={()=>navigate("/contact")}>Contact</a>
         </li> 
          <li className="nav-item">
+          <a className="nav-link" href="javascript:void(0)" onClick={()=>navigate("/todo-list")}>Todo List</a>
+        </li> 
+         <li className="nav-item">
           <a className="nav-link" href="javascript:void(0)" onClick={()=>navigate("/usestate")}>UseState</a>
         </li> 
       </ul>
