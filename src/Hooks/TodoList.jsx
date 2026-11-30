@@ -3,6 +3,8 @@ import { useState } from "react";
 const TodoList = () => {
     const [addItem, setAddItem] = useState("")
     const [list, setList] = useState(["HTML", "CSS", "JAVASCRIPT", "React"])
+    const [toggleBtn, setToggleBtn] = useState(false)
+    const [data, setData] = useState(null)
     function handleAddItem(e) {
         e.preventDefault()
         console.log('====================================');
@@ -10,6 +12,7 @@ const TodoList = () => {
         console.log('====================================');
         setList([...list, addItem])
 
+        setAddItem("")
     }
     function handleDeleteData(index) {
         console.log('====================================');
@@ -21,6 +24,34 @@ const TodoList = () => {
         })
 
         setList(del)
+    }
+
+    function handleEditData(index) {
+        console.log(index, "user Click")
+        let edit = list.filter((item, ind) => {
+            console.log("data ", ind);
+            return index === ind
+        })
+        console.log("edit data", edit)
+        setAddItem(edit[0])
+        setToggleBtn(true)
+        setData(index)
+    }
+    function handleUpdateData() {
+        console.log('====================================');
+        console.log("Update data", data);
+        console.log('====================================');
+
+      let fullyUpdate=  list.map((val, i) => {
+            if (i == data) {
+                val = addItem
+            }
+              return val
+        })
+      setList(fullyUpdate)
+      setAddItem("")
+      setToggleBtn(false)
+      setData(null)
     }
     return (
         <div className="container py-5">
@@ -50,9 +81,17 @@ const TodoList = () => {
                                 </div>
 
                                 <div className="col-3">
-                                    <button className="btn btn-primary w-100" onClick={handleAddItem}>
-                                        Add
-                                    </button>
+                                    {
+                                        toggleBtn ?
+                                            <button className="btn btn-primary w-100" onClick={handleUpdateData}>
+                                                Edit
+                                            </button> :
+                                            <button className="btn btn-primary w-100" onClick={handleAddItem}>
+                                                Add
+                                            </button>
+                                    }
+
+
                                 </div>
                             </div>
 
@@ -76,7 +115,7 @@ const TodoList = () => {
                                                 <td>{item}</td>
                                                 <td>
                                                     <button className="btn btn-danger" onClick={() => handleDeleteData(i)}>Delete</button>
-                                                    <button className="btn btn-success ms-1">Edit</button>
+                                                    <button className="btn btn-success ms-1" onClick={() => handleEditData(i)}>Edit</button>
                                                 </td>
                                             </tr>
                                         )
