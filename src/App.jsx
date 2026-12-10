@@ -10,6 +10,7 @@ import Service from "./Serive";
 import Gallery from "./Gallery";
 import TodoList from "./Hooks/TodoList";
 import Effect from "./Hooks/Effect";
+import "./App.css"
 function App() {
     let name = "React Tutorial";
     let duration = "5 Months";
