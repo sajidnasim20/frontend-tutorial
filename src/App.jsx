@@ -11,6 +11,8 @@ import Gallery from "./Gallery";
 import TodoList from "./Hooks/TodoList";
 import Effect from "./Hooks/Effect";
 import "./App.css"
+import { userContent } from "./UserContent";
+import UseRef from "./Hooks/UseRef";
 function App() {
     let name = "React Tutorial";
     let duration = "5 Months";
@@ -24,15 +26,32 @@ function App() {
             <BrowserRouter>
                 <Navbar />
                 <Routes>
-                    <Route path="/home" element={<Home></Home>} ></Route>
-                    <Route path="/about" element={<About></About>} ></Route>
+                    <Route path="/" element={<Home></Home>} ></Route>
+                    <Route path="/about" element={
+                        
+                        <userContent.Provider value={duration}>
+                        <About data={name}></About>
+                    </userContent.Provider>
+                    
+                    } 
+                        
+                        
+                        
+                        
+                        ></Route>
                     <Route path="/contact" element={<Contact></Contact>} ></Route>
-                    <Route path="/properties" element={<Properties data={name} duration={duration} />} ></Route>
+                    <Route path="/properties" element={
+                        <Properties data={name} duration={duration} />}
+                        
+                        
+                        
+                        ></Route>
                     <Route path="/usestate" element={<State></State>} ></Route>
                     <Route path="/service" element={<Service />} ></Route>
                     <Route path="/gallery" element={<Gallery />} ></Route>
                     <Route path="/todo-list" element={<TodoList />} ></Route>
                     <Route path="/useeffect" element={<Effect />} ></Route>
+                    <Route path="/useref" element={<UseRef />} ></Route>
 
                 </Routes>
             </BrowserRouter>

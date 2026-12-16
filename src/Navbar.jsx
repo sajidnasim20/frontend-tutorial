@@ -14,6 +14,7 @@ function handleAboutClick(){
 navigate("/about");
 setActive("about")
 
+
 }
     return(
         <nav className="navbar navbar-expand-sm navbar-dark bg-dark">
@@ -64,6 +65,11 @@ setActive("about")
           <a className={active === "useeffect" ? "nav-link active" : "nav-link"} href="javascript:void(0)" onClick={()=>{navigate("/useeffect")
             setActive("useeffect")
           }}>UseEffect</a>
+        </li> 
+         <li className="nav-item">
+          <a className={active === "useref" ? "nav-link active" : "nav-link"} href="javascript:void(0)" onClick={()=>{navigate("/useref")
+            setActive("useref")
+          }}>UseRef</a>
         </li> 
       </ul>
      
